@@ -8,7 +8,8 @@ name: Threads auto-post
 
 on:
   schedule:
-    - cron: '0 3 * * *' # 03:00 UTC = 12:00 KST
+    # Off the hour: GitHub delays or drops many top-of-the-hour schedules.
+    - cron: '47 2 * * *' # 02:47 UTC = 11:47 KST
   workflow_dispatch:
     inputs:
       dry_run:

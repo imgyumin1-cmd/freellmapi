@@ -5,8 +5,9 @@ name: Threads general posts
 
 on:
   schedule:
-    - cron: '0 11 * * *'   # 11:00 UTC = 20:00 KST, every day
-    - cron: '0 0 * * 1,3,5' # 00:00 UTC = 09:00 KST, Mon/Wed/Fri
+    # Off the hour: GitHub delays or drops many top-of-the-hour schedules.
+    - cron: '47 10 * * *'     # 10:47 UTC = 19:47 KST, every day
+    - cron: '47 23 * * 0,2,4' # Sun/Tue/Thu 23:47 UTC = Mon/Wed/Fri 08:47 KST
   workflow_dispatch:
     inputs:
       dry_run:
